@@ -9,3 +9,6 @@ export MAP_URL="https://www.google.com/maps/search/?api=1&amp;query=2700+Richard
 export PORTAL_URL="https://www.optimantra.com/optimus/om/patient/login"
 # Mark text and photos so the admin editor can change them (tools/editable.py)
 export EDITABLE=1
+
+# v8 is the whole site: its pages are published at / (and /zh/), not under /v8/
+export AT_ROOT=1

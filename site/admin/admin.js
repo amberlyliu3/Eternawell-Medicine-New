@@ -293,7 +293,7 @@
 
   // ---------- website editor ----------
   var siteLang = 'en';
-  function pagePath(p) { return '/v8/' + (siteLang === 'zh' ? 'zh/' : '') + (p === 'home' ? '' : p + '/'); }
+  function pagePath(p) { return '/' + (siteLang === 'zh' ? 'zh/' : '') + (p === 'home' ? '' : p + '/'); }
   function loadPage() {
     dirty(0);
     frame.src = pagePath($('#page').value) + '?edit=1';

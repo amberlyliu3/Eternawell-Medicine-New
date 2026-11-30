@@ -6,9 +6,7 @@ cd "$(dirname "$0")/.."
 
 VERSION="${1:?usage: bash tools/build.sh <version, e.g. v6>}"
 SRC="src/$VERSION"
-OUT="site/$VERSION"
 [ -d "$SRC" ] || { echo "no templates in $SRC" >&2; exit 1; }
-export ROOT="/$VERSION" BASE="/$VERSION"
 
 # ---- Clinic details (placeholders from the original site; replace with real ones) ----
 export PHONE_DISPLAY="(555) 123-4567"
@@ -24,6 +22,13 @@ export EDITABLE=""
 # A version can override any of the above in src/<version>/config.sh
 [ -f "$SRC/config.sh" ] && . "$SRC/config.sh"
 
+# A version is published under /<version>/, unless its config.sh sets AT_ROOT=1 to make it the whole site.
+if [ "${AT_ROOT:-}" = 1 ]; then PREFIX="" OUT="site"; else PREFIX="/$VERSION" OUT="site/$VERSION"; fi
+export ROOT="$PREFIX" BASE="$PREFIX"
+# Pages are built in a scratch folder first, so marking them editable never touches the rest of site/
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+
 # ---- Shared icons ----
 export ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
 export CHECK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8.2"/><path d="M6.4 10.2l2.4 2.4 4.8-5"/></svg>'
@@ -37,6 +42,7 @@ FIELD_SCRIPTS_ON="<script type=\"importmap\">{ \"imports\": { \"three\": \"/vend
 # Builds one language: templates in $1 → pages in $2, linking to the other language under $3
 build_lang() {
   LSRC="$1" LOUT="$2" ALT_BASE="$3"
+  mkdir -p "$LOUT"
   for page in "$LSRC"/pages/*.html; do
     name=$(basename "$page" .html)
     export PAGE="$name"
@@ -68,19 +74,22 @@ build_lang() {
     } | CTA_FILE="$LSRC/partials/cta.html" perl -pe 'if (/^\s*\@\@CTA\@\@\s*$/) { local $/; open my $f, "<", $ENV{CTA_FILE} or die "missing $ENV{CTA_FILE}\n"; $_ = <$f>; }' \
       | perl -pe 's/\{\{(\w+)\}\}/exists $ENV{$1} ? $ENV{$1} : die "unknown placeholder {{$1}}\n"/ge; s/data-page="\Q$ENV{PAGE}\E"/data-page="$ENV{PAGE}" aria-current="page"/g' \
       > "$dest"
-    echo "built $dest"
+    echo "built ${dest#$STAGE/}"
   done
 }
 
-# English is the main site; a version with src/<version>/zh/ also gets Chinese pages under /<version>/zh/
+# English is the main site; a version with src/<version>/zh/ also gets Chinese pages under <prefix>/zh/
 if [ -d "$SRC/zh" ]; then
-  export LANG_CODE=en ALT_LANG=zh-Hans ALT_LABEL="中文" ALT_NAME="切换到中文" EN_BASE="/$VERSION" ZH_BASE="/$VERSION/zh"
-  build_lang "$SRC" "$OUT" "/$VERSION/zh"
-  export BASE="/$VERSION/zh" LANG_CODE=zh-Hans ALT_LANG=en ALT_LABEL="EN" ALT_NAME="Switch to English"
-  build_lang "$SRC/zh" "$OUT/zh" "/$VERSION"
+  export LANG_CODE=en ALT_LANG=zh-Hans ALT_LABEL="中文" ALT_NAME="切换到中文" EN_BASE="$PREFIX" ZH_BASE="$PREFIX/zh"
+  build_lang "$SRC" "$STAGE" "$PREFIX/zh"
+  export BASE="$PREFIX/zh" LANG_CODE=zh-Hans ALT_LANG=en ALT_LABEL="EN" ALT_NAME="Switch to English"
+  build_lang "$SRC/zh" "$STAGE/zh" "$PREFIX"
 else
-  build_lang "$SRC" "$OUT" ""
+  build_lang "$SRC" "$STAGE" ""
 fi
 
-[ "$EDITABLE" = 1 ] && python3 tools/editable.py "$OUT"
+[ "$EDITABLE" = 1 ] && python3 tools/editable.py "$STAGE"
+mkdir -p "$OUT"
+cp -R "$STAGE"/. "$OUT"/
+echo "published to $OUT"
 exit 0

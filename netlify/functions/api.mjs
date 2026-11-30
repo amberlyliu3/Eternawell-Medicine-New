@@ -75,7 +75,7 @@ async function api(request, env, url, lang) {
     return r.error ? fail(r.error) : json({ ok: true });
   }
 
-  // The doctor's saved text and photos, for the edge function that renders the /v8/ pages. Everything here is
+  // The doctor's saved text and photos, for the edge function that renders the site's pages. Everything here is
   // already visible on those pages; no patient or booking data is included.
   if (path === '/api/site-data' && method === 'GET') {
     const [content, settings] = await Promise.all([db.getContent(), db.getSettings()]);

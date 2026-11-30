@@ -1,4 +1,4 @@
-// Renders the /v8/ pages with the doctor's saved edits applied, and loads the inline editor on ?edit=1.
+// Renders the site's pages with the doctor's saved edits applied, and loads the inline editor on ?edit=1.
 //
 // On Cloudflare this was HTMLRewriter. HTMLRewriter is a Workers-only API, so this edge function asks
 // Netlify for the static page (context.next()) and applies the same five rules to the HTML itself:
@@ -17,8 +17,9 @@
 // If anything here fails, config.onError sends the visitor the plain static page instead.
 
 export const config = {
-  path: '/v8/*',
-  excludedPath: ['/v8/assets/*'],
+  path: '/*',
+  // only the pages: not their files, the admin, the API, uploaded photos, or old /v6/–/v8/ links (redirected)
+  excludedPath: ['/assets/*', '/vendor/*', '/admin/*', '/api/*', '/media/*', '/favicon.svg', '/v6/*', '/v7/*', '/v8/*'],
   onError: 'bypass', // on any error, serve the unmodified static page
 };
 
@@ -122,7 +123,7 @@ const removeAttr = (tag, name) =>
   tag.replace(new RegExp(`\\s${name}(\\s*=\\s*("[^"]*"|'[^']*'|[^\\s"'=<>\`]+))?`, 'i'), '');
 
 // ---------- the five rules ----------
-// Exported so tools/test-render.mjs can check it against the real pages in site/v8.
+// Exported so tools/test-render.mjs can check it against the real pages in site/.
 export function render(html, { content, clinic, tel, mapUrl, editing }) {
   let out = '';
   let i = 0;

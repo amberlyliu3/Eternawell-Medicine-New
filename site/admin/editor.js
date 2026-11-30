@@ -1,4 +1,4 @@
-// In-page editor. The Worker adds this script to a v8 page only for a signed-in admin
+// In-page editor. The Worker adds this script to a page only for a signed-in admin
 // opening the page with ?edit=1 (inside the admin's "Edit website" tab).
 (function () {
   var I = window.EW_I18N || { t: function (k) { return k; } };

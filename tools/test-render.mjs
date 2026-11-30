@@ -1,4 +1,4 @@
-// Checks the edge function's HTML rendering against the real pages in site/v8.
+// Checks the edge function's HTML rendering against the real pages in site/.
 //
 //   node tools/test-render.mjs
 //
@@ -33,8 +33,8 @@ function pages(dir, out = []) {
 const keysIn = (html, attr) => [...html.matchAll(new RegExp(`${attr}="([^"]+)"`, 'g'))].map((m) => m[1]);
 const count = (s, needle) => s.split(needle).length - 1;
 
-const files = pages(join(ROOT, 'site', 'v8'));
-check('found the v8 pages', files.length > 0, `${files.length} files`);
+const files = pages(join(ROOT, 'site')).filter((f) => !/[\\/](admin|vendor)[\\/]/.test(f));
+check('found the pages', files.length > 0, `${files.length} files`);
 
 for (const file of files) {
   const name = file.slice(ROOT.length).replace(/\\/g, '/');
