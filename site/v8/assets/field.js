@@ -38,7 +38,7 @@ function start() {
 
   // sRGB 0–1 values; the shader writes them straight to the canvas
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-  const palette = ['#bcdccb', '#3f7f67', '#d8ebe0', '#5f9a82', '#8fc0a8'].map(hex);
+  const palette = ['#9fd8bd', '#1d7d5f', '#c8ead9', '#2e9473', '#5fb994'].map(hex);
 
   const v = new THREE.Vector3();
   const xAxis = new THREE.Vector3(1, 0, 0);

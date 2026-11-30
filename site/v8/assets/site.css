@@ -1,5 +1,5 @@
-/* EternaWell v8: light and airy. White paper, pale sage bands, soft sage buttons with dark text, deep sage
-   for small accents. Every text color meets WCAG 2.1 AA: 4.5:1 for body text, 3:1 for large text (24px+). */
+/* EternaWell v8: light and bright. White paper, pale sage bands, solid bright sage-green buttons with white
+   text, sage accents. Every text color meets WCAG 2.1 AA: 4.5:1 for body text, 3:1 for large text (24px+). */
 :root {
   --bg: #ffffff;
   --paper: #ffffff;
@@ -8,19 +8,19 @@
   --ink-3: #56665f;     /* 6.1:1 on --bg, 5.6:1 on --deep */
   --accent: #1b2b25;
   --accent-dark: #0f1a16;
-  --btn: #cfe6d9;       /* soft sage buttons: --btn-ink on it is 10:1 */
-  --btn-hover: #b9dbc9;
-  --btn-ink: #17302a;
-  --btn-line: #68987f;  /* button and control outlines: 3.3:1 on --bg */
-  --sel: #2c6a55;       /* a chosen day or time: white text on it is 6.4:1 */
-  --em: #2c6a55;        /* deep sage for small labels and links, 6.4:1 on --bg, 5.9:1 on --deep */
-  --em-lg: #4f8f76;     /* sage, large text only: 3.8:1 on --bg, 3.5:1 on --deep */
-  --hl: #4f8f76;        /* large numerals only */
+  --btn: #1d7d5f;       /* bright sage-green buttons: white text on it is 5.1:1 */
+  --btn-hover: #176b4f;
+  --btn-ink: #ffffff;
+  --btn-line: #68987f;  /* control outlines: 3.3:1 on --bg */
+  --sel: #1d7d5f;       /* a chosen day or time: white text on it is 5.1:1 */
+  --em: #1a6e53;        /* deep sage for small labels and links, 6.2:1 on --bg, 5.7:1 on --deep */
+  --em-lg: #2e9473;     /* bright sage, large text only: 3.8:1 on --bg, 3.5:1 on --deep */
+  --hl: #2e9473;        /* large numerals only */
   --deep: #f1f8f4;      /* pale sage band */
   --mint: #e6f2eb;      /* open days in the booking calendar */
   --on-deep: #1b2b25;
   --on-deep-2: #475750;
-  --sage: #4f8f76;
+  --sage: #2e9473;
   --sand: #a9cdb9;
   --todo: #fff4d6;
   --todo-line: #8a5300;
@@ -104,9 +104,9 @@ h1 em, h2 em, .grad { font-style: italic; font-weight: 300; color: var(--em-lg);
 }
 .btn svg { width: 15px; height: 15px; transition: transform 0.45s var(--ease); }
 .btn:hover svg { transform: translateX(4px); }
-.btn-primary { background: var(--btn); color: var(--btn-ink); box-shadow: inset 0 0 0 1px var(--btn-line); }
+.btn-primary { background: var(--btn); color: var(--btn-ink); }
 .btn-primary:hover, .btn-light:hover { background: var(--btn-hover); }
-.btn-light { background: var(--btn); color: var(--btn-ink); box-shadow: inset 0 0 0 1px var(--btn-line); }
+.btn-light { background: var(--btn); color: var(--btn-ink); }
 .link-u {
   position: relative; display: inline-flex; align-items: center; gap: 10px;
   padding-block: 6px; font-size: 16px; font-weight: 500; text-decoration: none; white-space: nowrap;
